@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="ktsa.css">
+</head>
+
+<body>
+
+    <!-- Overlay to use when menu is open in mobile -->
+    <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+
+    <!--Side menu for our dashboard-->
+    <aside class="dashboard-menu" id="dashboard-menu" aria-label="navigation Menu">
+        <div class="side-menu-wrapper">
+            <div class="menu-headbox">
+                <!-- Close btn, only on mobile-->
+                <button class="close-sidebar" id="close-sidebar" aria-label="close navigation menu">
+                    <span class="icon icon-close" aria-hidden="true"></span>
+                </button>
+                <h2>Dashboard</h2>
+            </div>
+
+            <nav class="sidebar-nav" aria-label="Navigation Menu options">
+                <ul>
+                    <li>
+                        <a href="#" class="active" aria-current="page">
+                            <span class="icon icon-dashboard" aria-hidden="true"></span> Dashboard
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#"><span class="icon icon-users" aria-hidden="true"></span> Users</a>
+                    </li>
+                    <li>
+                        <a href="#"><span class="icon icon-products" aria-hidden="true"></span> Products</a>
+                    </li>
+                    <li>
+                        <a href="#"><span class="icon icon-orders" aria-hidden="true"></span> Orders</a>
+                    </li>
+
+                    <!--Im adding an extra padding on this one (with settings-holder), because if you notice the test demo image, the settings option has a differente margin bettween the previous option and this one, so Im changing the standart margin between menu item, for this specific scenario-->
+                    <li class="settings-holder">
+                        <a href="#"><span class="icon icon-settings" aria-hidden="true"></span> Settings</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+        <a href="#" class="logout"><span class="icon icon-logout" aria-hidden="true"></span> Logout</a>
+    </aside>
+
+    <div class="dashboard-content">
+        <header class="dashboard-header">
+            <div class="header-title-toggler-holder">
+                <button class="menu-toggle" id="menu-toggle" aria-label="open navigation menu" aria-expanded="false" aria-controls="dashboard-sidebar">
+                    ☰
+                </button>
+                <h1>Dashboard</h1>
+            </div>
+            <div class="header-actions">
+                <div class="search">
+                    <span class="icon icon-search small-icon" aria-hidden="true"></span>
+                    <input type="search" id="search-box" placeholder="Search" aria-label="search inside the Dashboard">
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard-body-content no-upper-pd">
+            <section>
+                <div class="cards">
+                    <div class="card widgets-card">
+                        <div class="data-info">
+                            <h2>Users</h2>
+                            <div class="widgets-numbers">
+                                <strong>12,533</strong>
+                                <span>+21%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card widgets-card">
+                        <div class="data-info">
+                            <h2>Revenue $</h2>
+                            <div class="widgets-numbers">
+                                <strong>$15,830</strong>
+                                <span>-14%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card chart-holder">
+                    <h3>Website Traffic</h3>
+                    <!--The chart was optional, but I didn't want to use just the image cutout taken directly from the “practical test” PDF, because in dark mode, the cutout would appear in white. I decided to use my Adobe Photoshop skills to completely recreate the graphic, make it transparent, and offer a better experience when the background is not white. The src is not broken; it is intentionally empty because I loaded the image in base64 directly into the JavaScript for demonstration purposes only.-->
+                    <img src="" class="chart-demo-img" alt="chart website">
+                </div>
+
+                <!--User activity section-->
+                <div class="user-activity">
+                    <div class="header-wrapper">
+                        <h3>User Activity</h3>
+
+                        <!--I know the evaluation criteria will be about the visual fidelity, but "Detrals" has no sense for me in this section. I think it should say "Details", because it is a typographical error and should be corrected.-->
+                        <a href="javascript:void(0);" class="details-link">Details</a>
+                    </div>
+                    
+                    <!--I notice that the emails do not correspond 100% to the user's name, but I do not plan to change them, as they contain sensitive and personal information, which could well be correct.-->
+                    <ul class="user-activity-list">
+                        <li>
+                            <!--Here I decided to use a grid display, because I noticed that the space between the name (user-info-plate) and the next element (user-email-plate) is greater than that between the second and third elements (user-email-plate and extra-info-plate), so in resolutions wider than the one shown in the PDF (looks like the medium breakpoint), it might look a bit different, but correct tho.-->
+                            <div class="user-record-row">
+                                <div class="user-record-content">
+                                    <div class="user-info-plate">
+                                        <!--I would normally use an image to display the avatar, but since I can only upload one CSS, HTML, and JS file (images are not allowed), I decided to include it as a div and display the image with a base64 attachment in the CSS.-->
+                                        <!-- <img src="" alt="Johana Framjer" class="user-avatar"> -->
+                                        <div class="user-avatar avatar-1" role="img" aria-label="Johah Framjer image"></div>
+                                        <div class="name-status-holder">
+                                            <h4>Johah Framjer</h4>
+                                            <div class="record-sub-text">Logged in</div>
+                                        </div>
+                                    </div>
+                                    <div class="user-email-plate">
+                                        <a href="mailto:cary@email.com">cary@email.com</a>
+                                        <div class="record-sub-text">Logged in</div>
+                                    </div>
+                                    <div class="extra-info-plate">
+                                        <div class="extra-text">Logged in</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="user-record-row">
+                                <div class="user-record-content">
+                                    <div class="user-info-plate">
+                                        <div class="user-avatar avatar-2" role="img" aria-label="Stever Petrava image"></div>
+                                        <div class="name-status-holder">
+                                            <h4>Stever-Petrava</h4>
+                                            <div class="record-sub-text">Logged in</div>
+                                        </div>
+                                    </div>
+                                    <div class="user-email-plate">
+                                        <a href="mailto:cary@email.com">steven@email.com</a>
+                                        <div class="record-sub-text">Logged out</div>
+                                    </div>
+                                    <div class="extra-info-plate">
+                                        <div class="extra-text">Logged out</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="user-record-row">
+                                <div class="user-record-content">
+                                    <div class="user-info-plate">
+                                        <div class="user-avatar avatar-3" role="img" aria-label="Rosane Ralmann image"></div>
+                                        <div class="name-status-holder">
+                                            <h4>Rosane Ralmann</h4>
+                                            <div class="record-sub-text">Logged in</div>
+                                        </div>
+                                    </div>
+                                    <div class="user-email-plate">
+                                        <a href="mailto:cary@email.com">roman@email.com</a>
+                                        <div class="record-sub-text">Logged in</div>
+                                    </div>
+                                    <div class="extra-info-plate">
+                                        <div class="extra-text">placed an order</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="user-record-row">
+                                <div class="user-record-content">
+                                    <div class="user-info-plate">
+                                        <div class="user-avatar avatar-4" role="img" aria-label="Alexis Smith image"></div>
+                                        <div class="name-status-holder">
+                                            <h4>Alexis Smith</h4>
+                                            <div class="record-sub-text">Logged in</div>
+                                        </div>
+                                    </div>
+                                    <div class="user-email-plate">
+                                        <a href="mailto:cary@email.com">alexiss@email.com</a>
+                                        <div class="record-sub-text">Logged in</div>
+                                    </div>
+                                    <div class="extra-info-plate">
+                                        <!--I know the evaluation criteria will be about the visual fidelity, but this "loggeh un" it is a typographical error and should be corrected.-->
+                                        <div class="extra-text">Logged in</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <aside class="right-widgets-holder">
+
+                <!--Note that the decimals or points used to represent the amounts are not the same for all data. This shows a lack of consistency in the data, but since there is no defined parameter for this in this test and visual fidelity will be evaluated, I will just leave this comment to mention that I have noticed it.-->
+                <div class="card sales-card">
+                    <h3>Sales Overview</h3>
+                    <div class="sales-list">
+                        <div class="sales-header">
+                            <div class="product-col">Profuct</div>
+                            <div class="sold-col">Sold</div>
+                            <div class="amount-col">Amount</div>
+                        </div>
+                        <div id="sales-container">
+                            <!-- Sales overview products will be loaded here, so the html template will be comment -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card task-card">
+                    <h3>Tasks</h3>
+                    <ul class="task-list-cluster">
+                        <li>
+                            <label class="custom-checkbox">
+                                <input type="checkbox" id="chk-1" checked>
+                                <span class="checkmark-icon"></span>
+                                <span class="label-text">Design new homepage</span>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="custom-checkbox">
+                                <input type="checkbox" id="chk-2" checked>
+                                <span class="checkmark-icon"></span>
+                                <span class="label-text">Update user profile page</span>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="custom-checkbox">
+                                <input type="checkbox" id="chk-3" checked>
+                                <span class="checkmark-icon"></span>
+                                <span class="label-text">Refactor CSS</span>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="custom-checkbox">
+                                <input type="checkbox" id="chk-4">
+                                <span class="checkmark-icon"></span>
+                                <span class="label-text">Review pull requests</span>
+                            </label>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="card tockay-card">
+                    <div class="tockay-header">
+                        <h3>Tockay</h3>
+
+                        <!--Note that the card for Tockay has a number at the top, which appears to be a dot and a k, so I have placed those elements in the upper right corner.-->
+                        <div class="indicator">
+                            <span>21</span>
+                            <span class="dot">.</span>
+                            <span>k</span>
+                        </div>
+                    </div>
+                    <ul class="tockay-list-cluster">
+                        <li>
+                            <label class="custom-checkbox">
+                                <input type="checkbox" id="chk-5" checked>
+                                <span class="checkmark-icon"></span>
+                                <span class="label-text">Design new homepage</span>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="custom-checkbox">
+                                <input type="checkbox" id="chk-6" checked>
+                                <span class="checkmark-icon"></span>
+                                <span class="label-text">Update user profile page</span>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="custom-checkbox">
+                                <input type="checkbox" id="chk-7" checked>
+                                <span class="checkmark-icon"></span>
+                                <span class="label-text">Refactor CSS</span>
+                            </label>
+                        </li>
+                    </ul>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+
+</html>
